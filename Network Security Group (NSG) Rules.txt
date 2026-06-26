@@ -1,0 +1,41 @@
+Network Security Group (NSG) Rules Summary
+
+Inbound Rules Implemented
+
+Priority	Rule Name	Port	Protocol	Source	Action	Purpose
+300	SSH	22	TCP	Any	Allow	Enables remote Linux access via SSH.
+320	HTTP	80	TCP	Any	Allow	Allows public web traffic to the virtual machine.
+340	RDP	3389	TCP	102.88.110.209	Allow	Restricts Remote Desktop access to a specific public IP address.
+65000	AllowVnetInBound	Any	Any	VirtualNetwork	Allow	Permits traffic within the same virtual network.
+65001	AllowAzureLoadBalancerInBound	Any	Any	AzureLoadBalancer	Allow	Allows traffic from Azure Load Balancer services.
+65500	DenyAllInbound	Any	Any	Any	Deny	Blocks all inbound traffic not explicitly allowed.
+
+⸻
+
+Outbound Rules Implemented
+
+Priority	Rule Name	Port	Protocol	Destination	Action	Purpose
+65000	AllowVnetOutBound	Any	Any	VirtualNetwork	Allow	Allows communication within the virtual network.
+65001	AllowInternetOutBound	Any	Any	Internet	Allow	Permits outbound internet access from the VM.
+65500	DenyAllOutBound	Any	Any	Any	Deny	Blocks all outbound traffic not explicitly allowed.
+
+⸻
+
+Key Security Highlights
+
+* RDP access is restricted to a single public IP address (102.88.110.209), enhancing remote access security.
+* SSH (Port 22) and HTTP (Port 80) are currently accessible from any source, which may require additional restrictions depending on the workload.
+* The default inbound deny rule ensures that all unsolicited inbound traffic is blocked.
+* The default outbound deny rule blocks any outbound traffic that is not explicitly permitted.
+* Virtual network communication and Azure Load Balancer traffic are explicitly allowed to support internal networking and Azure platform services.
+
+⸻
+
+Security Recommendations
+
+* Restrict SSH access (Port 22) to trusted IP addresses only.
+* Replace HTTP (Port 80) with HTTPS (Port 443) wherever possible.
+* Enable Azure NSG Flow Logs and monitoring through Azure Monitor for auditing and security analysis.
+* Review outbound internet access requirements and restrict them if the virtual machine does not require unrestricted internet connectivity.
+
+This configuration demonstrates proper implementation of NSG security controls, including port management, protocol restrictions, source IP filtering, and default deny policies.
